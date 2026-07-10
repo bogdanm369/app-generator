@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<applicationGenerator xmlns="http://appgenerator.io/config/1.0"
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:schemaLocation="http://appgenerator.io/config/1.0
+                                          classpath:schemas/application-generator-1.0.xsd">
+    <project>
+        <name>customer-portal</name>
+        <type>frontend</type>
+        <template>angular-spa</template>
+        <language>typescript</language>
+        <buildTool>npm</buildTool>
+    </project>
+
+    <features>
+        <feature name="routing"/>
+        <feature name="forms"/>
+        <feature name="http"/>
+        <feature name="auth"/>
+        <feature name="responsive"/>
+    </features>
+
+    <components>
+        <component name="OrderList" type="component"/>
+        <component name="OrderDetail" type="component"/>
+        <component name="OrderService" type="service"/>
+    </components>
+</applicationGenerator>

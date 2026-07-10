@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<applicationGenerator xmlns="http://appgenerator.io/config/1.0"
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:schemaLocation="http://appgenerator.io/config/1.0
+                                          classpath:schemas/application-generator-1.0.xsd">
+    <project>
+        <name>orders-service</name>
+        <type>microservice</type>
+        <template>spring-boot-rest</template>
+        <language>java</language>
+        <buildTool>maven</buildTool>
+        <javaVersion>21</javaVersion>
+        <springBootVersion>3.5.0</springBootVersion>
+        <rootPackage>com.abm.orders</rootPackage>
+        <servicePackageName>service</servicePackageName>
+        <controllerPackageName>controller</controllerPackageName>
+        <repositoryPackageName>repository</repositoryPackageName>
+    </project>
+
+    <features>
+        <feature name="web"/>
+        <feature name="validation"/>
+        <feature name="actuator"/>
+        <feature name="security"/>
+        <feature name="postgres"/>
+        <feature name="openapi"/>
+    </features>
+
+    <components>
+        <component name="OrderController" type="controller" ref="OrderService"/>
+        <component name="OrderService" type="service" ref="OrderRepository"/>
+        <component name="Order" type="entity"/>
+        <component name="OrderRepository" type="repository"/>
+        <component name="ProductController" type="controller" ref="ProductService"/>
+        <component name="ProductService" type="service" ref="ProductRepository"/>
+        <component name="Product" type="entity"/>
+        <component name="ProductRepository" type="repository"/>
+    </components>
+
+    <domain>
+        <resource name="Order">
+            <fields>
+                <field name="id" type="Long" required="true"/>
+                <field name="orderNumber" type="String" required="true"/>
+                <field name="status" type="String"/>
+                <field name="totalAmount" type="BigDecimal"/>
+                <field name="createdAt" type="LocalDateTime"/>
+            </fields>
+        </resource>
+    </domain>
+</applicationGenerator>

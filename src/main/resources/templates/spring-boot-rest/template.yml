@@ -1,0 +1,9 @@
+id: spring-boot-rest
+description: Minimal Spring Boot REST microservice template
+files:
+  - pom.xml.ftl
+  - src/main/resources/application.yml.ftl
+  - src/main/java/PACKAGE_PATH/Application.java.ftl
+  - src/main/java/PACKAGE_PATH/controller/HelloController.java.ftl
+  - README.md.ftl
+

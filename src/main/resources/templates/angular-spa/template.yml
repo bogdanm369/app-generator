@@ -1,0 +1,10 @@
+id: angular-spa
+description: Angular Single Page Application template
+files:
+  - package.json.ftl
+  - angular.json.ftl
+  - tsconfig.json.ftl
+  - src/index.html.ftl
+  - src/main.ts.ftl
+  - src/app/app.component.ts.ftl
+  - README.md.ftl
